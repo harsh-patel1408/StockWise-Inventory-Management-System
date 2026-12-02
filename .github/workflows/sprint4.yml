@@ -1,0 +1,33 @@
+name: Sprint 4 Docker and MySQL verification
+on:
+  push:
+    branches: [main, sprint4/release]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start fresh services
+        run: docker compose up --build --wait --wait-timeout 180
+      - name: Check live dashboard
+        run: curl --retry 10 --retry-all-errors --fail --silent http://127.0.0.1:3000/ | grep -q 'Inventory dashboard'
+      - name: Run local-fixture and rollback tests
+        run: docker compose exec -T web npm test
+      - name: Verify MySQL HTTP workflows and competing withdrawals
+        run: docker compose exec -T web npm run test:mysql
+      - name: Check stock survives a container restart
+        run: |
+          count_movements() {
+            docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -N -u"$MYSQL_USER" stockwise -e "SELECT COUNT(*) FROM stock_movements"'
+          }
+          before=$(count_movements)
+          test "$before" -gt 17
+          docker compose stop
+          docker compose up -d --wait --wait-timeout 180
+          test "$(count_movements)" = "$before"
+      - if: always()
+        run: docker compose down

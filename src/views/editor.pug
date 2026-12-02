@@ -1,0 +1,34 @@
+extends layout
+block content
+  a.subtle-link(href='/' + kind) ← Back to directory
+  h1= title
+  form.panel.entry(method='post')
+    mixin field(key,label,type,max)
+      label(for=key)= label
+      input(id=key name=key type=type maxlength=max value=record[key] required=['name','sku','price','reorder_level'].includes(key) min=type==='number'?0:undefined step=key==='price'?'0.01':undefined)
+      if error && error.field === key
+        strong.problem(role='alert')= error.message
+    if error && !error.field
+      strong.problem(role='alert')= error.message
+    +field('name','Name','text',kind==='products'?140:120)
+    if kind === 'products'
+      +field('sku','SKU','text',40)
+      +field('category','Category (optional)','text',80)
+      +field('description','Description (optional)','text',4000)
+      +field('price','Unit price (£)','number')
+      +field('reorder_level','Reorder level (units)','number')
+      label(for='supplier_id') Supplier
+      select#supplier_id(name='supplier_id' required)
+        option(value='') Choose supplier
+        each s in suppliers
+          option(value=s.id selected=String(record.supplier_id)===String(s.id))= s.name
+      if error && error.field === 'supplier_id'
+        strong.problem(role='alert')= error.message
+      if !suppliers.length
+        a(href='/suppliers/new') Create a supplier first
+      p.muted Enter opening stock through a stock-in movement.
+    else
+      +field('email','Email (optional)','email',180)
+      +field('phone','Phone (optional)','tel',40)
+      +field('address','Address (optional)','text',255)
+    button.btn(type='submit') Save

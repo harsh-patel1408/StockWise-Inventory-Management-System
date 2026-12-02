@@ -1,0 +1,22 @@
+extends layout
+block content
+  a.subtle-link(href='/products/'+product.id) ← Back to product
+  h1 Record movement
+  form.panel.entry(method='post')
+    h2= product.name
+    p #{product.sku} · #{product.quantity} units on hand
+    if error
+      strong.problem(role='alert')= error.message
+    label(for='movement_type') Direction
+    select#movement_type(name='movement_type' required)
+      option(value='') Choose direction
+      option(value='IN' selected=record.movement_type==='IN') IN — stock received
+      option(value='OUT' selected=record.movement_type==='OUT') OUT — stock removed
+    label(for='quantity') Quantity (units)
+    input#quantity(name='quantity' type='number' min='1' step='1' required value=record.quantity)
+    label
+      input(type='checkbox' name='correction' value='yes' checked=record.correction==='yes')
+      |  This entry corrects a previous movement
+    label(for='note') Note (required for a correction)
+    textarea#note(name='note' maxlength='255')= record.note
+    button.btn(type='submit') Confirm movement

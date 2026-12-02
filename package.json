@@ -1,15 +1,19 @@
 {
-  "name": "stockwise-inventory-management",
-  "version": "0.3.0",
+  "name": "stockwise",
+  "version": "1.0.0",
   "private": true,
-  "description": "Sprint 3 read-only prototype: Express, Pug and MySQL",
-  "main": "app.js",
+  "description": "StockWise single-store inventory management",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js",
-    "test": "node --test"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/app.js && node --check src/server.js && node --check src/repositories/inventory.js && node --check src/controllers/pages.js",
+    "test:mysql": "STOCKWISE_TEST_MYSQL=1 node --test tests/workflows.test.js"
   },
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=22.13"
+  },
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.2",

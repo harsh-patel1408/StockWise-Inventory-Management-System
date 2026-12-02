@@ -1,0 +1,24 @@
+extends layout
+block content
+  a.subtle-link(href='/suppliers') ← Back to suppliers
+  h1= supplier.name
+  section.panel.entry
+    dl.details
+      dt Email
+      dd= supplier.email || '—'
+      dt Phone
+      dd= supplier.phone || '—'
+      dt Address
+      dd= supplier.address || '—'
+    a.btn(href='/suppliers/'+supplier.id+'/edit') Edit supplier
+    details
+      summary Delete supplier
+      form(method='post' action='/suppliers/'+supplier.id+'/delete')
+        p Only suppliers without linked products can be deleted.
+        button.btn.btn-light(type='submit') Confirm deletion
+  section.panel.entry
+    h2 Linked products
+    each p in items
+      a(href='/products/'+p.id) #{p.sku} · #{p.name}
+    else
+      p No products linked.
