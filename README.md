@@ -34,6 +34,6 @@ Only the database runs persistently in this test project. The one-off web contai
 
 The Sprint 4 application is published on main. [Application revision](https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/commit/45f53caf7fb0274d842ebf4bb685117623a12e94) and [passing Docker/MySQL verification](https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/actions/runs/46870711446).
 
-Open [the assessment report](docs/Sprint4_Report.pdf) and [the story tracker](docs/story-tracker.csv) for the 23 requirements, original issue links and evidence. All 23 issues were open at the release check. The final board columns and team acceptance are unverified.
+Open [the assessment report](docs/Sprint4_Report.pdf) and [the story tracker](docs/story-tracker.csv) for the 23 requirements, original issue links and evidence. All 23 technical user-story issues (#38–#60) were verified closed on 2 December 2026. GitHub Projects board columns and team acceptance remain unverified. [Latest successful application CI](https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/actions/runs/46871110454). See [final verification addendum](docs/SPRINT4_FINAL_VERIFICATION.md).
 
 Run the application from the repository root. Earlier work is preserved under prototypes/ and docs/.
