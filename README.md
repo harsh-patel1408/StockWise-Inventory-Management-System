@@ -32,6 +32,8 @@ Only the database runs persistently in this test project. The one-off web contai
 
 ## Assessment evidence
 
-Start with docs/Sprint4_Report.pdf and docs/story-tracker.csv. Each story retains the issue URL and acceptance criteria from Sprint 2. Check the linked live board against the tested revision and record actual team acceptance. The final assessed code is pulled from the team's GitHub repository. Merge through the existing team workflow, keep real authorship and history, and record the exact final commit and successful MySQL test output.
+The Sprint 4 application is published on main. [Application revision](https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/commit/45f53caf7fb0274d842ebf4bb685117623a12e94) and [passing Docker/MySQL verification](https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/actions/runs/46870711446).
 
-The repository root is the Sprint 4 application. Earlier implementation and planning material is preserved under prototypes/ and docs/.
+Open [the assessment report](docs/Sprint4_Report.pdf) and [the story tracker](docs/story-tracker.csv) for the 23 requirements, original issue links and evidence. All 23 issues were open at the release check. The final board columns and team acceptance are unverified.
+
+Run the application from the repository root. Earlier work is preserved under prototypes/ and docs/.

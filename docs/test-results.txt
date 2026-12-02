@@ -18,3 +18,8 @@
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 1036.343212
+
+2 December 2026 | GitHub Actions | Ubuntu runner | main
+Application revision: 45f53caf7fb0274d842ebf4bb685117623a12e94
+Run: https://github.com/harsh-patel1408/StockWise-Inventory-Management-System/actions/runs/46870711446
+Result: success. Compose started MySQL 8.4 and the web service; the dashboard returned HTTP 200. The fixture and rollback suite passed. MySQL HTTP workflows and competing withdrawals passed. The ledger row count before and after restarting the containers matched.
