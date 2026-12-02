@@ -16,3 +16,7 @@ This addendum supersedes earlier report statements about pending deployment and 
 
 ## Review (10 minutes)
 0–2: fresh Compose and dashboard; 2–5: supplier/product CRUD and validation; 5–8: receive, withdraw, reject excessive stock-out and correction; 8–10: CI, issue tracker, board and actual contribution evidence.
+
+
+## Scrum Board screenshot verification — 2 December 2026
+The user supplied a screenshot showing the Sprint 4 filter with 8 matching items: 6 Done, 1 In Progress (#81), 1 Backlog (#80), 0 Ready and 0 In Review. This verifies the displayed board state only; the board filter showed an unsaved view setting. Tasks #74–#79 are technically closed; team review and final submission are not yet confirmed. The connection cannot edit the Projects board directly.
